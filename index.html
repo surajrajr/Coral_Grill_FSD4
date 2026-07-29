@@ -25,6 +25,7 @@
 <li><a href="#gallery">Gallery</a></li>
 <li><a href="#about">About</a></li>
 <li><a href="#contact">Contact</a></li>
+<li><a href="#register">Registration</a></li>
 </ul>
 </nav>
 </header>
@@ -187,6 +188,60 @@ and a warm ambience come together to create unforgettable dining experiences.
 </div>
 </div>
 </section>
+<section id="register" class="section">
+
+<h2 class="title">Become a Coral Grill Member</h2>
+
+<form id="registerForm" class="register-form">
+
+<input type="text" id="name" placeholder="Full Name" required>
+
+<input type="email" id="email" placeholder="Email" required>
+
+<input type="password" id="password" placeholder="Password" required>
+
+<input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+<input type="tel" id="phone" placeholder="Mobile Number" maxlength="10" required>
+
+<input type="date" id="dob" required>
+
+<div class="gender">
+<label><input type="radio" name="gender" value="Male"> Male</label>
+<label><input type="radio" name="gender" value="Female"> Female</label>
+<label><input type="radio" name="gender" value="Other"> Other</label>
+</div>
+
+<select id="food" required>
+<option value="">Favorite Food</option>
+<option>Burger</option>
+<option>Pizza</option>
+<option>Pasta</option>
+<option>Sandwich</option>
+<option>Coffee</option>
+<option>Dessert</option>
+</select>
+
+<input type="file" id="photo" accept="image/*">
+
+<textarea id="address" rows="4" placeholder="Address" required></textarea>
+
+<label class="terms">
+<input type="checkbox" id="terms">
+I agree to the Terms & Conditions
+</label>
+
+<button type="button" id="registerBtn" class="btn">
+Register Now
+</button>
+
+<p id="message"></p>
+
+</form>
+
+<div id="memberCard"></div>
+
+</section>
 
 <footer>
 <p>© 2026 Coral Grill | Cafe Management System</p>
@@ -196,44 +251,9 @@ and a warm ambience come together to create unforgettable dining experiences.
 <a href="#menu">Menu</a>
 <a href="#gallery">Gallery</a>
 <a href="#contact">Contact</a>
+<a href="#register">Registration</a>
 </div>
 </footer>
-
-<script>
-const meals=[
-{b:"Masala Dosa",l:"Veg Burger + Fries",s:"Cold Coffee",d:"Paneer Pizza"},
-{b:"Pancakes",l:"White Sauce Pasta",s:"Garlic Bread",d:"Grilled Sandwich"},
-{b:"Idli & Sambar",l:"Farmhouse Pizza",s:"Brownie",d:"Creamy Pasta"},
-{b:"Veg Sandwich",l:"Cheese Burger",s:"Cappuccino",d:"Chocolate Dessert"}
-];
-
-const btn=document.getElementById("suggestBtn");
-const box=document.getElementById("result");
-const today=new Date().toDateString();
-const saved=JSON.parse(localStorage.getItem("cgMenu"));
-
-function show(menu){
-box.innerHTML=`
-<h3>🍽 Today's Recommended Menu</h3>
-<p><b>Breakfast:</b> ${menu.b}</p>
-<p><b>Lunch:</b> ${menu.l}</p>
-<p><b>Evening Snack:</b> ${menu.s}</p>
-<p><b>Dinner:</b> ${menu.d}</p>`;
-}
-
-btn.onclick=()=>{
-if(saved && saved.date===today){show(saved.menu);return;}
-const menu=meals[Math.floor(Math.random()*meals.length)];
-localStorage.setItem("cgMenu",JSON.stringify({date:today,menu}));
-show(menu);
-};
-
-document.querySelectorAll(".nav-links a").forEach(link=>{
-link.onclick=()=>document.querySelectorAll(".nav-links a")
-.forEach(a=>a.classList.remove("active"));
-link.classList.add("active");
-});
-</script>
-
+<script src="script.js"></script>
 </body>
 </html>

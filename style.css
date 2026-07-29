@@ -324,3 +324,84 @@ height:190px;
 }
 
 }
+
+.register-form{
+max-width:700px;
+margin:auto;
+display:grid;
+gap:15px;
+background:#fff;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,.1);
+}
+
+.register-form input,
+.register-form select,
+.register-form textarea{
+width:100%;
+padding:12px;
+border:1px solid #ccc;
+border-radius:10px;
+font-size:15px;
+outline:none;
+}
+
+.register-form input:focus,
+.register-form select:focus,
+.register-form textarea:focus{
+border-color:#ff6b35;
+}
+
+.gender{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.terms{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:.95rem;
+}
+
+#message{
+text-align:center;
+font-weight:600;
+color:red;
+}
+
+#memberCard{
+max-width:700px;
+margin:25px auto 0;
+}
+
+.member-card{
+background:#fff8f2;
+padding:20px;
+border-radius:15px;
+box-shadow:0 8px 18px rgba(0,0,0,.1);
+}
+
+.member-card img{
+width:100px;
+height:100px;
+border-radius:50%;
+object-fit:cover;
+display:block;
+margin:0 auto 15px;
+}
+
+@media(max-width:768px){
+
+.register-form{
+padding:20px;
+}
+
+.gender{
+flex-direction:column;
+gap:10px;
+}
+
+}
