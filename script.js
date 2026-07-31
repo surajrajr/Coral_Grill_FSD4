@@ -1,111 +1,167 @@
-const meals=[
-{b:"Masala Dosa",l:"Veg Burger + Fries",s:"Cold Coffee",d:"Paneer Pizza"},
-{b:"Pancakes",l:"White Sauce Pasta",s:"Garlic Bread",d:"Grilled Sandwich"},
-{b:"Idli & Sambar",l:"Farmhouse Pizza",s:"Brownie",d:"Creamy Pasta"},
-{b:"Veg Sandwich",l:"Cheese Burger",s:"Cappuccino",d:"Chocolate Dessert"}
+const API = "http://localhost:3000/customers";
+
+const meals = [
+    { b: "Masala Dosa", l: "Veg Burger", s: "Cold Coffee", d: "Paneer Pizza" },
+    { b: "Pancakes", l: "White Sauce Pasta", s: "Garlic Bread", d: "Sandwich" },
+    { b: "Idli & Sambar", l: "Farmhouse Pizza", s: "Brownie", d: "Creamy Pasta" },
+    { b: "Veg Sandwich", l: "Cheese Burger", s: "Cappuccino", d: "Dessert" }
 ];
 
-const btn=document.getElementById("suggestBtn");
-const box=document.getElementById("result");
-const today=new Date().toDateString();
-const saved=JSON.parse(localStorage.getItem("cgMenu"));
+const btn = document.getElementById("suggestBtn");
+const box = document.getElementById("result");
 
-function show(menu){
-box.innerHTML=`
-<h3>🍽 Today's Recommended Menu</h3>
-<p><b>Breakfast:</b> ${menu.b}</p>
-<p><b>Lunch:</b> ${menu.l}</p>
-<p><b>Evening Snack:</b> ${menu.s}</p>
-<p><b>Dinner:</b> ${menu.d}</p>`;
-}
+const today = new Date().toDateString();
 
-btn.onclick=()=>{
-if(saved && saved.date===today){show(saved.menu);return;}
-const menu=meals[Math.floor(Math.random()*meals.length)];
-localStorage.setItem("cgMenu",JSON.stringify({date:today,menu}));
-show(menu);
+const showMenu = (menu) => {
+
+    box.innerHTML = `
+    <h3>🍽 Today's Recommended Menu</h3>
+    <p><b>Breakfast:</b> ${menu.b}</p>
+    <p><b>Lunch:</b> ${menu.l}</p>
+    <p><b>Evening Snack:</b> ${menu.s}</p>
+    <p><b>Dinner:</b> ${menu.d}</p>`;
+
 };
 
-document.querySelectorAll(".nav-links a").forEach(link=>{
-link.onclick=()=>document.querySelectorAll(".nav-links a")
-.forEach(a=>a.classList.remove("active"));
-link.classList.add("active");
+btn.addEventListener("click", () => {
+
+    let saved = JSON.parse(localStorage.getItem("cgMenu"));
+
+    if (saved && saved.date == today) {
+        showMenu(saved.menu);
+        return;
+    }
+
+    const menu = meals[Math.floor(Math.random() * meals.length)];
+
+    localStorage.setItem("cgMenu", JSON.stringify({
+        date: today,
+        menu: menu
+    }));
+
+    showMenu(menu);
+
 });
-const form = document.getElementById("registerForm");
-const card = document.getElementById("memberCard");
-const message = document.getElementById("message");
 
-const register = () => {
+document.querySelectorAll(".nav-links a").forEach(link => {
 
-const name = document.getElementById("name").value.trim();
-const email = document.getElementById("email").value.trim();
-const password = document.getElementById("password").value;
-const confirm = document.getElementById("confirmPassword").value;
-const phone = document.getElementById("phone").value.trim();
-const dob = document.getElementById("dob").value;
-const gender = document.querySelector('input[name="gender"]:checked');
-const food = document.getElementById("food").value;
-const address = document.getElementById("address").value.trim();
-const photo = document.getElementById("photo").files[0];
-const terms = document.getElementById("terms").checked;
+    link.addEventListener("click", () => {
 
-if(name=="") return message.innerText="Enter your name.";
-if(!email.includes("@")) return message.innerText="Enter a valid email.";
-if(password.length<6) return message.innerText="Password must be at least 6 characters.";
-if(password!==confirm) return message.innerText="Passwords do not match.";
-if(phone.length!=10) return message.innerText="Enter a valid mobile number.";
-if(dob=="") return message.innerText="Select your date of birth.";
-if(!gender) return message.innerText="Select your gender.";
-if(food=="") return message.innerText="Select your favourite food.";
-if(address=="") return message.innerText="Enter your address.";
-if(!terms) return message.innerText="Accept the Terms & Conditions.";
+        document.querySelectorAll(".nav-links a")
+            .forEach(a => a.classList.remove("active"));
 
-message.innerText="";
+        link.classList.add("active");
 
-const user={
-name,email,phone,dob,
-gender:gender.value,
-food,address,
-photo:photo?URL.createObjectURL(photo):""
-};
+    });
 
-localStorage.setItem("member",JSON.stringify(user));
+});
 
-showCard(user);
+const customerList = document.getElementById("customerList");
 
-};
+const displayCustomers = () => {
 
-document.getElementById("registerBtn").addEventListener("click",register);
+    fetch(API)
+        .then(res => res.json())
+        .then(customers => {
 
-const showCard=(user)=>{
+            customerList.innerHTML = "";
 
-card.innerHTML=`
-<div class="member-card">
+            customers.forEach(customer => {
 
-${user.photo?`<img src="${user.photo}">`:""}
+                customerList.innerHTML += `
+                <div class="customer-card">
 
-<h3>${user.name}</h3>
+                    <h3>${customer.name}</h3>
 
-<p><b>Email:</b> ${user.email}</p>
+                    <p><b>Email:</b> ${customer.email}</p>
 
-<p><b>Phone:</b> ${user.phone}</p>
+                    <p><b>Phone:</b> ${customer.phone}</p>
 
-<p><b>DOB:</b> ${user.dob}</p>
+                    <p><b>Favourite Food:</b> ${customer.favoriteFood}</p>
 
-<p><b>Gender:</b> ${user.gender}</p>
+                    <button onclick="editCustomer('${customer._id}')">Edit</button>
 
-<p><b>Favourite Food:</b> ${user.food}</p>
+                    <button onclick="deleteCustomer('${customer._id}')">Delete</button>
 
-<p><b>Address:</b> ${user.address}</p>
+                </div>`;
+            });
 
-</div>
-`;
+        });
 
 };
 
-const savedMember = JSON.parse(localStorage.getItem("member"));
+const saveCustomer = () => {
 
-if(savedMember){
-    showCard(savedMember);
-}
+    const id = document.getElementById("customerId").value;
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const phone = document.getElementById("phone").value.trim();
+    const food = document.getElementById("food").value;
+    const message = document.getElementById("message");
 
+    if (name == "") return message.innerText = "Enter Name";
+    if (email == "") return message.innerText = "Enter Email";
+    if (phone == "") return message.innerText = "Enter Phone";
+    if (food == "") return message.innerText = "Select Food";
+
+    message.innerText = "";
+
+    const customer = {
+        name,
+        email,
+        phone,
+        favoriteFood: food
+    };
+
+    const url = id ? `${API}/${id}` : API;
+    const method = id ? "PUT" : "POST";
+
+    fetch(url, {
+        method: method,
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify(customer)
+    })
+        .then(res => res.json())
+        .then(() => {
+
+            document.getElementById("registerForm").reset();
+            document.getElementById("customerId").value = "";
+
+            displayCustomers();
+
+        });
+
+};
+
+document.getElementById("registerBtn")
+    .addEventListener("click", saveCustomer);
+
+const editCustomer = (id) => {
+
+    fetch(`${API}/${id}`)
+        .then(res => res.json())
+        .then(customer => {
+
+            document.getElementById("customerId").value = customer._id;
+            document.getElementById("name").value = customer.name;
+            document.getElementById("email").value = customer.email;
+            document.getElementById("phone").value = customer.phone;
+            document.getElementById("food").value = customer.favoriteFood;
+
+        });
+
+};
+
+const deleteCustomer = (id) => {
+
+    fetch(`${API}/${id}`, {
+        method: "DELETE"
+    })
+        .then(res => res.json())
+        .then(() => displayCustomers());
+
+};
+
+displayCustomers();
